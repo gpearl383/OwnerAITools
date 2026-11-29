@@ -93,7 +93,7 @@
         "timeout_ms": 20000,
         "speak_after_execution": true,
         "name": "field_my_assignments",
-        "description": "List the verified engineer's own Zoho assignments. Requires a successful field_verify session_id from this call/thread.",
+        "description": "List the verified engineer's own Zoho assignments as lettered choices A\u2013H. Relay speak verbatim. If speak says Text MORE, call again with utterance MORE. Requires a successful field_verify session_id.",
         "type": "custom",
         "parameters": {
           "type": "object",
@@ -103,6 +103,14 @@
           "properties": {
             "session_id": {
               "type": "string"
+            },
+            "utterance": {
+              "type": "string",
+              "description": "Pass MORE when the engineer asks for the next page of jobs."
+            },
+            "page": {
+              "type": "number",
+              "description": "Optional 0-based page index."
             }
           }
         },
@@ -137,7 +145,7 @@
         "timeout_ms": 25000,
         "speak_after_execution": true,
         "name": "field_propose_time",
-        "description": "Turn a work report into proposed time-entry lines for the verified engineer. When they pick a numbered assignment from field_my_assignments (e.g. job 1), ALWAYS pass structured lines with that choice's project_id, task_id, project_name, customer_name, task name, minutes, and activity_code \u2014 do not rely on utterance alone. Relay speak; if need_input or needs review/unassigned, ask which numbered job before SAVE.",
+        "description": "Propose time for the verified engineer. Always pass utterance. When a lettered choice was picked (A\u2013H / alpha), also pass structured lines copying that choice's project_id, task_id, project_name, customer_name, and task name from the latest choices[] \u2014 never invent ids. If the response has need_input, ask only the speak question. Never confirm SAVE while need_input is set or a line is unassigned.",
         "type": "custom",
         "parameters": {
           "type": "object",
@@ -154,7 +162,7 @@
             },
             "lines": {
               "type": "array",
-              "description": "Preferred when a numbered job was chosen: copy project_id, task_id, project_name, customer_name, name/task_name from that choices[] entry, plus minutes and activity_code.",
+              "description": "When a lettered job was chosen: copy project_id, task_id, project_name, customer_name, name/task_name from that choices[] entry, plus minutes and activity_code.",
               "items": {
                 "type": "object"
               }

@@ -68,7 +68,7 @@
         "speak_after_execution": true,
         "speak_during_execution": false,
         "name": "field_verify",
-        "description": "Verify an enrolled field engineer with their PIN. On success speak ALWAYS includes 'Verified', 'Your jobs:', and lettered choices A\u2013H plus choices[]. Relay speak verbatim \u2014 never invent How can I help. Call before accepting time.",
+        "description": "Verify an enrolled field engineer with their PIN. On success speak ALWAYS includes 'Verified', 'Your jobs:', and stable job codes J1, J2, \u2026 plus choices[]. Relay speak verbatim \u2014 never invent How can I help. Call before accepting time.",
         "type": "custom",
         "parameters": {
           "type": "object",
@@ -143,7 +143,7 @@
         "timeout_ms": 25000,
         "speak_after_execution": true,
         "name": "field_propose_time",
-        "description": "On TIME/LIST/JOBS/JOB LIST call this with that exact utterance to refresh Your jobs (never invent which assignment). Otherwise propose time \u2014 ALWAYS pass exact latest text as utterance (e.g. 'A 2 hours installing speakers'). Optionally pass lines from choices[]. Never empty utterance. If need_input, ask only speak. SAVE only when speak ends with SAVE? and revision_id is present.",
+        "description": "On TIME/LIST/JOBS/JOB LIST call this with that exact utterance to refresh Your jobs (never invent which assignment). Otherwise propose time \u2014 ALWAYS pass exact latest text as utterance (e.g. 'J1-2 hours installing speakers' or 'J1 2h installing speakers'). Optionally pass lines from choices[]. Never empty utterance. If need_input, ask only speak. SAVE only when speak ends with SAVE? and revision_id is present.",
         "type": "custom",
         "parameters": {
           "type": "object",

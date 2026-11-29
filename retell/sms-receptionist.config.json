@@ -93,13 +93,11 @@
         "timeout_ms": 20000,
         "speak_after_execution": true,
         "name": "field_my_assignments",
-        "description": "ALWAYS call on TIME/LIST/JOBS/JOB LIST when you have session_id \u2014 never invent which assignment. Lists lettered jobs A\u2013H; relay speak verbatim. MORE pages. If speak asks for PIN, ask for PIN.",
+        "description": "ALWAYS call on TIME/LIST/JOBS/JOB/SCHEDULE/TASKS/MENU/STATUS (and similar) \u2014 never invent which assignment. session_id optional; pass utterance. Relay speak verbatim. If speak asks for PIN, ask for PIN.",
         "type": "custom",
         "parameters": {
           "type": "object",
-          "required": [
-            "session_id"
-          ],
+          "required": [],
           "properties": {
             "session_id": {
               "type": "string"
@@ -145,13 +143,11 @@
         "timeout_ms": 25000,
         "speak_after_execution": true,
         "name": "field_propose_time",
-        "description": "On TIME/LIST/JOBS/JOB LIST call this with that exact utterance to refresh Your jobs (never invent which assignment). Otherwise propose time — ALWAYS pass exact latest text as utterance (e.g. 'A 2 hours installing speakers'). Optionally pass lines from choices[]. Never empty utterance. If need_input, ask only speak. SAVE only when speak ends with SAVE? and revision_id is present.",
+        "description": "On TIME/LIST/JOBS/JOB LIST call this with that exact utterance to refresh Your jobs (never invent which assignment). Otherwise propose time \u2014 ALWAYS pass exact latest text as utterance (e.g. 'A 2 hours installing speakers'). Optionally pass lines from choices[]. Never empty utterance. If need_input, ask only speak. SAVE only when speak ends with SAVE? and revision_id is present.",
         "type": "custom",
         "parameters": {
           "type": "object",
-          "required": [
-            "session_id"
-          ],
+          "required": [],
           "properties": {
             "session_id": {
               "type": "string"

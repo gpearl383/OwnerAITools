@@ -68,7 +68,7 @@
         "speak_after_execution": true,
         "speak_during_execution": false,
         "name": "field_verify",
-        "description": "Verify an enrolled field engineer with their PIN after they enter engineer/time-entry mode. Call before naming any client, reading assignments, or accepting time. Never invent employee IDs. Pass only the pin the caller/texter provided.",
+        "description": "Verify an enrolled field engineer with their PIN after they enter engineer/time-entry mode. On success, speak already includes the lettered assignment list (A\u2013H) and choices[]. Relay speak verbatim; do not ask how you can help. Call before accepting time. Never invent employee IDs.",
         "type": "custom",
         "parameters": {
           "type": "object",

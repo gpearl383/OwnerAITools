@@ -5,11 +5,13 @@
     "speak_after_execution": true,
     "speak_during_execution": false,
     "name": "field_verify",
-    "description": "Verify an enrolled field engineer with their PIN after they enter engineer/time-entry mode. Call before naming any client, reading assignments, or accepting time. Never invent employee IDs. Pass only the pin the caller/texter provided.",
+    "description": "Verify an enrolled field engineer with their PIN after they enter engineer/time-entry mode. On success, speak already includes the lettered assignment list (A\u2013H) and choices[]. Relay speak verbatim; do not ask how you can help. Call before accepting time. Never invent employee IDs.",
     "type": "custom",
     "parameters": {
       "type": "object",
-      "required": ["pin"],
+      "required": [
+        "pin"
+      ],
       "properties": {
         "pin": {
           "type": "string",
@@ -28,15 +30,25 @@
     "timeout_ms": 20000,
     "speak_after_execution": true,
     "name": "field_my_assignments",
-    "description": "List the verified engineer's own Zoho assignments as lettered choices A–H. Relay speak verbatim. If speak says Text MORE, call again with utterance MORE. Requires a successful field_verify session_id.",
+    "description": "List the verified engineer's own Zoho assignments as lettered choices A\u2013H. Relay speak verbatim. If speak says Text MORE, call again with utterance MORE. Requires a successful field_verify session_id.",
     "type": "custom",
     "parameters": {
       "type": "object",
-      "required": ["session_id"],
+      "required": [
+        "session_id"
+      ],
       "properties": {
-        "session_id": { "type": "string" },
-        "utterance": { "type": "string", "description": "Pass MORE when the engineer asks for the next page of jobs." },
-        "page": { "type": "number", "description": "Optional 0-based page index." }
+        "session_id": {
+          "type": "string"
+        },
+        "utterance": {
+          "type": "string",
+          "description": "Pass MORE when the engineer asks for the next page of jobs."
+        },
+        "page": {
+          "type": "number",
+          "description": "Optional 0-based page index."
+        }
       }
     },
     "url": "https://owneraitools.com/api/field-tools"
@@ -50,10 +62,17 @@
     "type": "custom",
     "parameters": {
       "type": "object",
-      "required": ["session_id"],
+      "required": [
+        "session_id"
+      ],
       "properties": {
-        "session_id": { "type": "string" },
-        "detail": { "type": "string", "description": "Short reason tag, e.g. peer_assignment_probe or foreign_receipt" }
+        "session_id": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string",
+          "description": "Short reason tag, e.g. peer_assignment_probe or foreign_receipt"
+        }
       }
     },
     "url": "https://owneraitools.com/api/field-tools"
@@ -63,18 +82,27 @@
     "timeout_ms": 25000,
     "speak_after_execution": true,
     "name": "field_propose_time",
-    "description": "Propose time for the verified engineer. Always pass utterance. When a lettered choice was picked (A–H / alpha), also pass structured lines copying that choice's project_id, task_id, project_name, customer_name, and task name from the latest choices[] — never invent ids. If the response has need_input, ask only the speak question. Never confirm SAVE while need_input is set or a line is unassigned.",
+    "description": "Propose time for the verified engineer. Always pass utterance. When a lettered choice was picked (A\u2013H / alpha), also pass structured lines copying that choice's project_id, task_id, project_name, customer_name, and task name from the latest choices[] \u2014 never invent ids. If the response has need_input, ask only the speak question. Never confirm SAVE while need_input is set or a line is unassigned.",
     "type": "custom",
     "parameters": {
       "type": "object",
-      "required": ["session_id"],
+      "required": [
+        "session_id"
+      ],
       "properties": {
-        "session_id": { "type": "string" },
-        "utterance": { "type": "string", "description": "Engineer's own words describing the work." },
+        "session_id": {
+          "type": "string"
+        },
+        "utterance": {
+          "type": "string",
+          "description": "Engineer's own words describing the work."
+        },
         "lines": {
           "type": "array",
           "description": "When a lettered job was chosen: copy project_id, task_id, project_name, customer_name, name/task_name from that choices[] entry, plus minutes and activity_code.",
-          "items": { "type": "object" }
+          "items": {
+            "type": "object"
+          }
         }
       }
     },
@@ -85,17 +113,31 @@
     "timeout_ms": 20000,
     "speak_after_execution": true,
     "name": "field_revise_time",
-    "description": "Change one line of the current draft (e.g. make Seaport 45 minutes). Returns a new revision_id — only that id may be confirmed.",
+    "description": "Change one line of the current draft (e.g. make Seaport 45 minutes). Returns a new revision_id \u2014 only that id may be confirmed.",
     "type": "custom",
     "parameters": {
       "type": "object",
-      "required": ["session_id", "revision_id", "minutes"],
+      "required": [
+        "session_id",
+        "revision_id",
+        "minutes"
+      ],
       "properties": {
-        "session_id": { "type": "string" },
-        "revision_id": { "type": "string" },
-        "minutes": { "type": "number" },
-        "match_text": { "type": "string" },
-        "line_index": { "type": "number" }
+        "session_id": {
+          "type": "string"
+        },
+        "revision_id": {
+          "type": "string"
+        },
+        "minutes": {
+          "type": "number"
+        },
+        "match_text": {
+          "type": "string"
+        },
+        "line_index": {
+          "type": "number"
+        }
       }
     },
     "url": "https://owneraitools.com/api/field-tools"
@@ -109,11 +151,22 @@
     "type": "custom",
     "parameters": {
       "type": "object",
-      "required": ["session_id", "revision_id", "confirmation"],
+      "required": [
+        "session_id",
+        "revision_id",
+        "confirmation"
+      ],
       "properties": {
-        "session_id": { "type": "string" },
-        "revision_id": { "type": "string" },
-        "confirmation": { "type": "string", "description": "yes or SAVE" },
+        "session_id": {
+          "type": "string"
+        },
+        "revision_id": {
+          "type": "string"
+        },
+        "confirmation": {
+          "type": "string",
+          "description": "yes or SAVE"
+        },
         "duplicate_decision": {
           "type": "string",
           "description": "same | correction | additional when the tool asked about a duplicate"
@@ -131,10 +184,17 @@
     "type": "custom",
     "parameters": {
       "type": "object",
-      "required": ["session_id", "receipt_id"],
+      "required": [
+        "session_id",
+        "receipt_id"
+      ],
       "properties": {
-        "session_id": { "type": "string" },
-        "receipt_id": { "type": "string" }
+        "session_id": {
+          "type": "string"
+        },
+        "receipt_id": {
+          "type": "string"
+        }
       }
     },
     "url": "https://owneraitools.com/api/field-tools"

@@ -137,7 +137,7 @@
         "timeout_ms": 25000,
         "speak_after_execution": true,
         "name": "field_propose_time",
-        "description": "Turn a work report into proposed time-entry lines for the verified engineer. Pass the utterance and/or structured lines. Relay the tool speak field; ask one clarifying question if need_input is set.",
+        "description": "Turn a work report into proposed time-entry lines for the verified engineer. When they pick a numbered assignment from field_my_assignments (e.g. job 1), ALWAYS pass structured lines with that choice's project_id, task_id, project_name, customer_name, task name, minutes, and activity_code \u2014 do not rely on utterance alone. Relay speak; if need_input or needs review/unassigned, ask which numbered job before SAVE.",
         "type": "custom",
         "parameters": {
           "type": "object",
@@ -154,7 +154,7 @@
             },
             "lines": {
               "type": "array",
-              "description": "Optional structured lines when already clarified.",
+              "description": "Preferred when a numbered job was chosen: copy project_id, task_id, project_name, customer_name, name/task_name from that choices[] entry, plus minutes and activity_code.",
               "items": {
                 "type": "object"
               }
@@ -168,7 +168,7 @@
         "timeout_ms": 20000,
         "speak_after_execution": true,
         "name": "field_revise_time",
-        "description": "Change one line of the current draft (e.g. make Seaport 45 minutes). Returns a new revision_id — only that id may be confirmed.",
+        "description": "Change one line of the current draft (e.g. make Seaport 45 minutes). Returns a new revision_id \u2014 only that id may be confirmed.",
         "type": "custom",
         "parameters": {
           "type": "object",

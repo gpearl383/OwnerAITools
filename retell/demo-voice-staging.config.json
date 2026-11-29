@@ -135,7 +135,7 @@
         "speak_after_execution": true,
         "speak_during_execution": false,
         "name": "field_verify",
-        "description": "Verify an enrolled field engineer with their PIN after they enter engineer/time-entry mode. On success, speak already includes the lettered assignment list (A\u2013H) and choices[]. Relay speak verbatim; do not ask how you can help. Call before accepting time. Never invent employee IDs.",
+        "description": "Verify an enrolled field engineer with their PIN. On success speak ALWAYS includes 'Verified', 'Your jobs:', and lettered choices A\u2013H plus choices[]. Relay speak verbatim \u2014 never invent How can I help. Call before accepting time.",
         "type": "custom",
         "parameters": {
           "type": "object",
@@ -212,7 +212,7 @@
         "timeout_ms": 25000,
         "speak_after_execution": true,
         "name": "field_propose_time",
-        "description": "Propose time for the verified engineer. Always pass utterance. When a lettered choice was picked (A\u2013H / alpha), also pass structured lines copying that choice's project_id, task_id, project_name, customer_name, and task name from the latest choices[] \u2014 never invent ids. If the response has need_input, ask only the speak question. Never confirm SAVE while need_input is set or a line is unassigned.",
+        "description": "Propose time for the verified engineer. ALWAYS pass the engineer's exact latest text as utterance (hours AND work note matter, e.g. 'A 2 hours installing speakers'). Optionally also pass lines copied from choices[]. Never call with empty utterance. If need_input, ask only speak. Never confirm SAVE until speak ends with SAVE? and revision_id is present.",
         "type": "custom",
         "parameters": {
           "type": "object",

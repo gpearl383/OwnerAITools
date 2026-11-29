@@ -61,6 +61,198 @@
         "description": "End the SMS conversation after a final wrap-up message.",
         "type": "end_call",
         "speak_after_execution": true
+      },
+      {
+        "method": "POST",
+        "timeout_ms": 20000,
+        "speak_after_execution": true,
+        "speak_during_execution": false,
+        "name": "field_verify",
+        "description": "Verify an enrolled field engineer with their PIN after they enter engineer/time-entry mode. Call before naming any client, reading assignments, or accepting time. Never invent employee IDs. Pass only the pin the caller/texter provided.",
+        "type": "custom",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "pin"
+          ],
+          "properties": {
+            "pin": {
+              "type": "string",
+              "description": "Engineer PIN exactly as spoken or texted. Never log or invent one."
+            },
+            "session_id": {
+              "type": "string",
+              "description": "Omit on first verify."
+            }
+          }
+        },
+        "url": "https://owneraitools.com/api/field-tools"
+      },
+      {
+        "method": "POST",
+        "timeout_ms": 20000,
+        "speak_after_execution": true,
+        "name": "field_my_assignments",
+        "description": "List the verified engineer's own Zoho assignments. Requires a successful field_verify session_id from this call/thread.",
+        "type": "custom",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "session_id"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string"
+            }
+          }
+        },
+        "url": "https://owneraitools.com/api/field-tools"
+      },
+      {
+        "method": "POST",
+        "timeout_ms": 20000,
+        "speak_after_execution": true,
+        "name": "field_peer_probe",
+        "description": "Call when the user asks about another person's assignments, schedule, or time, or supplies someone else's receipt. Returns the standard own-only denial. Do not invent details.",
+        "type": "custom",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "session_id"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string"
+            },
+            "detail": {
+              "type": "string",
+              "description": "Short reason tag, e.g. peer_assignment_probe or foreign_receipt"
+            }
+          }
+        },
+        "url": "https://owneraitools.com/api/field-tools"
+      },
+      {
+        "method": "POST",
+        "timeout_ms": 25000,
+        "speak_after_execution": true,
+        "name": "field_propose_time",
+        "description": "Turn a work report into proposed time-entry lines for the verified engineer. Pass the utterance and/or structured lines. Relay the tool speak field; ask one clarifying question if need_input is set.",
+        "type": "custom",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "session_id"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string"
+            },
+            "utterance": {
+              "type": "string",
+              "description": "Engineer's own words describing the work."
+            },
+            "lines": {
+              "type": "array",
+              "description": "Optional structured lines when already clarified.",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "url": "https://owneraitools.com/api/field-tools"
+      },
+      {
+        "method": "POST",
+        "timeout_ms": 20000,
+        "speak_after_execution": true,
+        "name": "field_revise_time",
+        "description": "Change one line of the current draft (e.g. make Seaport 45 minutes). Returns a new revision_id — only that id may be confirmed.",
+        "type": "custom",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "session_id",
+            "revision_id",
+            "minutes"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string"
+            },
+            "revision_id": {
+              "type": "string"
+            },
+            "minutes": {
+              "type": "number"
+            },
+            "match_text": {
+              "type": "string"
+            },
+            "line_index": {
+              "type": "number"
+            }
+          }
+        },
+        "url": "https://owneraitools.com/api/field-tools"
+      },
+      {
+        "method": "POST",
+        "timeout_ms": 30000,
+        "speak_after_execution": true,
+        "name": "field_confirm_save",
+        "description": "Save the confirmed revision after the engineer says yes or texts SAVE. Pass confirmation and the exact revision_id from the latest readback. Never invent Zoho ids or billable flags.",
+        "type": "custom",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "session_id",
+            "revision_id",
+            "confirmation"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string"
+            },
+            "revision_id": {
+              "type": "string"
+            },
+            "confirmation": {
+              "type": "string",
+              "description": "yes or SAVE"
+            },
+            "duplicate_decision": {
+              "type": "string",
+              "description": "same | correction | additional when the tool asked about a duplicate"
+            }
+          }
+        },
+        "url": "https://owneraitools.com/api/field-tools"
+      },
+      {
+        "method": "POST",
+        "timeout_ms": 15000,
+        "speak_after_execution": true,
+        "name": "field_lookup_receipt",
+        "description": "Look up a time-entry receipt for the verified engineer only. Foreign receipts return the own-only denial.",
+        "type": "custom",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "session_id",
+            "receipt_id"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string"
+            },
+            "receipt_id": {
+              "type": "string"
+            }
+          }
+        },
+        "url": "https://owneraitools.com/api/field-tools"
       }
     ]
   },
@@ -127,6 +319,11 @@
         "type": "boolean",
         "name": "abusive",
         "description": "True if the user was abusive or inappropriate: explicit or sexual content, harassment, slurs, obvious joke identities, or repeated demands that the agent say profanity."
+      },
+      {
+        "type": "boolean",
+        "name": "entered_time_entry",
+        "description": "True if this interaction entered field engineer / time-entry mode (engineer time, TIME ENTRY, assignments, or work reporting) after verification was attempted or completed. False for ordinary public demo traffic."
       }
     ],
     "webhook_url": "https://owneraitools.com/api/retell-webhook",

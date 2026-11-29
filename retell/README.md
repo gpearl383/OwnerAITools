@@ -37,6 +37,9 @@ node scripts/push-retell.mjs push demo-voice # one agent
 # Lines:
 #   +15169731973  OwnerAI website demo line     → demo-voice
 #   +15169613838  OwnerAI Testing Line          → demo-voice-staging
+#   +15164755855  Sales Trial Slot 1 (voice)   → trial-voice in workspace ownerai-demo
+#     Uses TRIAL_RETELL_API_KEY (never website RETELL_API_KEY). SMS later (A2P).
+#     Never bind trial agents to +15169731973. Gerry paints persona via /sales.
 
 # Check for drift between live and repo (e.g. someone edited the dashboard)
 node scripts/push-retell.mjs diff
@@ -68,6 +71,17 @@ Demo-voice uses a single Retell LLM with **Flow: Sample send** and **Flow: Setup
 step sections (deterministic tool paths inside the prompt). Full Retell Conversation
 Flow product migration stays deferred — Wave B sims are green (14/14 including
 failure paths); revisit only if packs start failing on tool skip / wrong tool.
+
+## Field engineer tools
+
+`field_*` tools on demo-voice / staging / sms-receptionist proxy through
+`/api/field-tools` to the separate **OwnerAI-Field** service (`FIELD_SERVICE_URL` +
+`FIELD_FORWARD_SECRET` on the OwnerAITools Vercel project). Ordinary demo traffic
+is unchanged. When `entered_time_entry` is true, the Retell webhook skips the
+public demo lead email/SMS and forwards end events to Field for manager notices.
+Do not push live prompts until Field is deployed and enrolled testers exist.
+Live push to `demo-voice` / `sms-receptionist` needs explicit approval after
+staging passes.
 
 ## Troubleshooting history
 

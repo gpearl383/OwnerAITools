@@ -93,7 +93,7 @@
         "timeout_ms": 20000,
         "speak_after_execution": true,
         "name": "field_my_assignments",
-        "description": "List the verified engineer's own Zoho assignments as lettered choices A\u2013H. Relay speak verbatim. If speak says Text MORE, call again with utterance MORE. Requires a successful field_verify session_id.",
+        "description": "ALWAYS call on TIME/LIST/JOBS/JOB LIST when you have session_id \u2014 never invent which assignment. Lists lettered jobs A\u2013H; relay speak verbatim. MORE pages. If speak asks for PIN, ask for PIN.",
         "type": "custom",
         "parameters": {
           "type": "object",

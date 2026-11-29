@@ -32,12 +32,11 @@ function json(status, body) {
   });
 }
 
-export default async function handler(request) {
-  if (request.method === 'GET') {
-    return json(200, { ok: true, proxy: 'field-tools' });
-  }
-  if (request.method !== 'POST') return json(405, { error: 'Method not allowed' });
+export async function GET() {
+  return json(200, { ok: true, proxy: 'field-tools' });
+}
 
+export async function POST(request) {
   const rawBody = await request.text();
   const signature = request.headers.get('x-retell-signature');
   const keys = retellVerifyKeys();

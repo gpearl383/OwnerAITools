@@ -212,7 +212,7 @@
         "timeout_ms": 25000,
         "speak_after_execution": true,
         "name": "field_propose_time",
-        "description": "Propose time for the verified engineer. ALWAYS pass the engineer's exact latest text as utterance (hours AND work note matter, e.g. 'A 2 hours installing speakers'). Optionally also pass lines copied from choices[]. Never call with empty utterance. If need_input, ask only speak. Never confirm SAVE until speak ends with SAVE? and revision_id is present.",
+        "description": "On TIME/LIST/JOBS/JOB LIST call this with that exact utterance to refresh Your jobs (never invent which assignment). Otherwise propose time — ALWAYS pass exact latest text as utterance (e.g. 'A 2 hours installing speakers'). Optionally pass lines from choices[]. Never empty utterance. If need_input, ask only speak. SAVE only when speak ends with SAVE? and revision_id is present.",
         "type": "custom",
         "parameters": {
           "type": "object",

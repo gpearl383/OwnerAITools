@@ -5,7 +5,7 @@ alwaysApply: false
 
 # Demo voice: say the number the caller is calling from
 
-**Status:** implemented in prompts (2026-12-09) — demo-voice / staging / trial-voice now instruct reading `{{user_number}}`. Keep this note for regressions.
+**Status:** inbound webhook spells `{{caller_number_spoken}}`; demo-voice / staging read that string exactly.
 
 ## Problem
 

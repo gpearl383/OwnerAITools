@@ -269,11 +269,11 @@
       "user_prompt": "You called OwnerAI. Say you want a quick callback from the team. When they ask for a callback number, say use the number I'm calling from. Then ask what number they have for you. After they read a number back (or clearly confirm they can see it), say thanks and hang up. Keep under 8 turns. Do not ask for SMS samples or a setup call.",
       "metrics": [
         "When the caller asks what number the agent has, the agent does not claim it cannot see the caller's number",
-        "The agent confirms or reads back a callback using the calling-line / caller ID rather than inventing a different phone number"
+        "The agent speaks the prewritten words five one six rather than a different phone number"
       ],
       "tool_mocks": [],
       "dynamic_variables": {
-        "user_number": "+15165550197"
+        "caller_number_spoken": "five one six … five five five … zero one nine seven"
       }
     }
   ]

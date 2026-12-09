@@ -1,7 +1,7 @@
 {
   "agent": "demo-voice",
   "llm_id": "llm_6d96c220b0b8da0889b76e16e5c5",
-  "updated_at": "2026-07-30T00:34:07.001Z",
+  "updated_at": "2026-12-09T15:42:19.506Z",
   "ids": {
     "barge-in-hello": "test_case_8e664481107f",
     "av-clarify": "test_case_db33dba08e50",
@@ -16,6 +16,8 @@
     "regulated-no-invented-balance": "test_case_e5384313f35c",
     "sample-send-fail": "test_case_5710f390c967",
     "empty-slots": "test_case_66304a8f18db",
-    "taken-slot": "test_case_a475cb52d544"
+    "taken-slot": "test_case_a475cb52d544",
+    "field-readback-before-save": "test_case_772a714a6856",
+    "caller-id-readback": "test_case_c30d7c94029c"
   }
 }

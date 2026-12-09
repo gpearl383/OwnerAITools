@@ -1,6 +1,12 @@
 {
   "llm": {
-    "model": "gpt-4.1",
+    "model_config": {
+      "type": "cascading",
+      "primary": {
+        "model": "tell-1",
+        "tier": "standard"
+      }
+    },
     "begin_message": "",
     "start_speaker": "user",
     "general_tools": [

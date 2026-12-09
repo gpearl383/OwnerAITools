@@ -1,0 +1,31 @@
+{
+  "ran_at": "2026-12-09T15:41:21.774Z",
+  "staging_llm_id": "llm_942d61301180065cbfb637934e49",
+  "results": [
+    {
+      "model": "gpt-4.1",
+      "jobId": "test_batch_7efdad82eec1",
+      "pass": 14,
+      "fail": 0,
+      "error": 1,
+      "total": 15
+    },
+    {
+      "model": "tell-1",
+      "jobId": "test_batch_ff2e74a399f1",
+      "pass": 14,
+      "fail": 1,
+      "error": 0,
+      "total": 15
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "jobId": "test_batch_f0e6adc6b8fc",
+      "pass": 12,
+      "fail": 1,
+      "error": 2,
+      "total": 15
+    }
+  ],
+  "winner": "tell-1"
+}

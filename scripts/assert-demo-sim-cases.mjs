@@ -25,6 +25,8 @@ const REQUIRED_KEYS = [
   'sample-send-fail',
   'empty-slots',
   'taken-slot',
+  'field-readback-before-save',
+  'caller-id-readback',
 ];
 
 function fail(msg) {

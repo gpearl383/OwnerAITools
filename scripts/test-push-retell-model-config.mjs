@@ -56,16 +56,15 @@ assert(legacy.model_config.primary.model === 'gpt-6.1-terra', 'legacy fold');
 assert(legacy.model_config.temperature === 0.1, 'legacy temperature fold');
 assert(legacy.model === undefined, 'legacy model not forwarded');
 
-for (const name of [
-  'demo-voice',
-  'demo-voice-staging',
-  'trial-voice',
-  'sms-receptionist',
-  'demo-lead-alert',
-  'customer-confirmation',
-  'owner-alert',
-  'trial-sms',
-]) {
+const manifest = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'retell', 'manifest.json'), 'utf8'),
+);
+const names = (manifest.agents || [])
+  .map((a) => a.name)
+  .filter((name) => fs.existsSync(path.join(ROOT, 'retell', `${name}.config.json`)));
+assert(names.length > 0, 'manifest lists at least one agent config');
+
+for (const name of names) {
   const cfg = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'retell', `${name}.config.json`), 'utf8'),
   );

@@ -1,0 +1,24 @@
+---
+description: Future fix — demo voice should be able to say the caller's phone number
+alwaysApply: false
+---
+
+# Demo voice: say the number the caller is calling from
+
+**Status:** inbound webhook spells `{{caller_number_spoken}}`; demo-voice / staging read that string exactly.
+
+## Problem
+
+On the OwnerAI demo line (`+15169731973`), when the caller says to use the number they're calling from (or asks "what number do you have?"), the agent often claims it cannot see the number — e.g. "I don't see your number directly on my end."
+
+Example call: `call_e9ff0bf4d0cef3590de25094866` — agent asked for callback, user said use calling number and asked what number Retell has; agent refused to read it back.
+
+## Likely fix area
+
+- [`retell/demo-voice.prompt.md`](retell/demo-voice.prompt.md) — allow reading `{{user_number}}` / caller ID aloud when confirming callback
+- Possibly dynamic variables / begin message / privacy rules that currently block stating phone numbers
+- Related booking tools already use caller ID server-side (`send_demo_alert` omits prospect_mobile)
+
+## Desired behavior
+
+When the caller asks what number we have, or agrees to use the calling number, the agent should confirm the actual caller ID in spoken form (e.g. "five one six …") rather than claiming it cannot see it.

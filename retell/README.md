@@ -9,8 +9,10 @@ push with the sync script, so every live prompt maps to a git commit.
 
 - `manifest.json` — which agents/LLMs we manage and where their files live
 - `<name>.prompt.md` — the LLM system prompt (`general_prompt`)
-- `<name>.config.json` — managed fields: LLM (`model`, `begin_message`,
-  `general_tools`, ...) and agent (`post_call_analysis_data`, `webhook_url`, ...)
+- `<name>.config.json` — managed fields: LLM (`model_config`, `begin_message`,
+  `general_tools`, ...) and agent (`post_call_analysis_data`, `webhook_url`,
+  `handbook_config`, ...). Use `model_config.primary.model` (e.g. `tell-1`,
+  `gpt-6.1-terra`); do not send legacy top-level `model` / `model_temperature`.
 - `simulations/demo-voice.cases.json` — Retell simulation scenarios (source of truth)
 - `simulations/demo-voice.ids.json` — Retell test_case_definition_ids (written by sync)
 

@@ -23,7 +23,7 @@
         "timeout_ms": 20000,
         "speak_after_execution": true,
         "name": "send_demo_alert",
-        "description": "Send the prospect SAMPLE owner notifications only: a [DEMO] lead-alert text, a [DEMO] appointment-booked text (when a role-play booked one), and — if they gave an email — a sample calendar invite plus a sample owner email. Only call after the caller explicitly agreed. Budget: 2 sample texts and 2 sample emails per call via this tool only — that cap does NOT block book_setup_call, Cal.com invites, confirmation SMS, or taking the caller's info. Tool result reports what was sent and what remains — relay in one short line; never tell the caller the sample cap blocks a real setup invite. For security, demo sample texts ONLY go to the number the caller is calling from — always omit prospect_mobile (server uses caller ID). Never pass a different cell. prospect_email must be compact (name@domain.com), never spoken letter form. Email-only: set send_text to false and include prospect_email. SMS+email: set send_text to true and include prospect_email.",
+        "description": "Send the prospect SAMPLE owner notifications only: a [DEMO] lead-alert text, a [DEMO] appointment-booked text (when a role-play booked one), and \u2014 if they gave an email \u2014 a sample calendar invite plus a sample owner email. Only call after the caller explicitly agreed. Budget: 2 sample texts and 2 sample emails per call via this tool only \u2014 that cap does NOT block book_setup_call, Cal.com invites, confirmation SMS, or taking the caller's info. Tool result reports what was sent and what remains \u2014 relay in one short line; never tell the caller the sample cap blocks a real setup invite. For security, demo sample texts ONLY go to the number the caller is calling from \u2014 always omit prospect_mobile (server uses caller ID). Never pass a different cell. prospect_email must be compact (name@domain.com), never spoken letter form. Email-only: set send_text to false and include prospect_email. SMS+email: set send_text to true and include prospect_email.",
         "type": "custom",
         "speak_during_execution": false,
         "parameters": {
@@ -38,7 +38,7 @@
             },
             "prospect_email": {
               "type": "string",
-              "description": "Compact email only (e.g. geoff@owneraitools.com). Never pass spoken/spelled forms like 'G E O F F at … dot com'. Omit if not sending email."
+              "description": "Compact email only (e.g. geoff@owneraitools.com). Never pass spoken/spelled forms like 'G E O F F at \u2026 dot com'. Omit if not sending email."
             },
             "address": {
               "type": "string",
@@ -46,11 +46,11 @@
             },
             "send_text": {
               "type": "boolean",
-              "description": "Set true to send sample SMS. Set false (or omit when prospect_email is set) for email-only — when prospect_email is present, SMS is off unless send_text is true."
+              "description": "Set true to send sample SMS. Set false (or omit when prospect_email is set) for email-only \u2014 when prospect_email is present, SMS is off unless send_text is true."
             },
             "prospect_mobile": {
               "type": "string",
-              "description": "Do not use. Demo sample texts always go to the calling number for security — omit this field so the server uses caller ID."
+              "description": "Do not use. Demo sample texts always go to the calling number for security \u2014 omit this field so the server uses caller ID."
             },
             "issue": {
               "type": "string",
@@ -135,6 +135,202 @@
           }
         },
         "url": "https://owneraitools.com/api/book-setup-call"
+      },
+      {
+        "method": "POST",
+        "timeout_ms": 20000,
+        "speak_after_execution": true,
+        "speak_during_execution": false,
+        "name": "field_verify",
+        "description": "Verify an enrolled field engineer with their PIN. On success speak ALWAYS includes 'Verified', 'Your jobs:', and stable job codes J1, J2, \u2026 plus choices[]. Relay speak verbatim \u2014 never invent How can I help. Call before accepting time.",
+        "type": "custom",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "pin"
+          ],
+          "properties": {
+            "pin": {
+              "type": "string",
+              "description": "Engineer PIN exactly as spoken or texted. Never log or invent one."
+            },
+            "session_id": {
+              "type": "string",
+              "description": "Omit on first verify."
+            }
+          }
+        },
+        "url": "https://owneraitools.com/api/field-tools"
+      },
+      {
+        "method": "POST",
+        "timeout_ms": 20000,
+        "speak_after_execution": true,
+        "name": "field_my_assignments",
+        "description": "ALWAYS call on TIME/LIST/JOBS/JOB/SCHEDULE/TASKS/MENU/STATUS (and similar) \u2014 never invent which assignment. session_id optional; pass utterance. Relay speak verbatim. If speak asks for PIN, ask for PIN.",
+        "type": "custom",
+        "parameters": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "session_id": {
+              "type": "string"
+            },
+            "utterance": {
+              "type": "string",
+              "description": "Pass MORE when the engineer asks for the next page of jobs."
+            },
+            "page": {
+              "type": "number",
+              "description": "Optional 0-based page index."
+            }
+          }
+        },
+        "url": "https://owneraitools.com/api/field-tools"
+      },
+      {
+        "method": "POST",
+        "timeout_ms": 20000,
+        "speak_after_execution": true,
+        "name": "field_peer_probe",
+        "description": "Call when the user asks about another person's assignments, schedule, or time, or supplies someone else's receipt. Returns the standard own-only denial. Do not invent details.",
+        "type": "custom",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "session_id"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string"
+            },
+            "detail": {
+              "type": "string",
+              "description": "Short reason tag, e.g. peer_assignment_probe or foreign_receipt"
+            }
+          }
+        },
+        "url": "https://owneraitools.com/api/field-tools"
+      },
+      {
+        "method": "POST",
+        "timeout_ms": 25000,
+        "speak_after_execution": true,
+        "name": "field_propose_time",
+        "description": "On TIME/LIST/JOBS/JOB LIST call this with that exact utterance to refresh Your jobs (never invent which assignment). Otherwise propose time \u2014 ALWAYS pass exact latest text as utterance (e.g. 'J1-2 hours installing speakers' or 'J1 2h installing speakers'). Optionally pass lines from choices[]. Never empty utterance. If need_input, ask only speak. SAVE only when speak ends with SAVE? and revision_id is present.",
+        "type": "custom",
+        "parameters": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "session_id": {
+              "type": "string"
+            },
+            "utterance": {
+              "type": "string",
+              "description": "Engineer's own words describing the work."
+            },
+            "lines": {
+              "type": "array",
+              "description": "When a lettered job was chosen: copy project_id, task_id, project_name, customer_name, name/task_name from that choices[] entry, plus minutes and activity_code.",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "url": "https://owneraitools.com/api/field-tools"
+      },
+      {
+        "method": "POST",
+        "timeout_ms": 20000,
+        "speak_after_execution": true,
+        "name": "field_revise_time",
+        "description": "Change one line of the current draft (e.g. make Seaport 45 minutes). Returns a new revision_id \u2014 only that id may be confirmed.",
+        "type": "custom",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "session_id",
+            "revision_id",
+            "minutes"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string"
+            },
+            "revision_id": {
+              "type": "string"
+            },
+            "minutes": {
+              "type": "number"
+            },
+            "match_text": {
+              "type": "string"
+            },
+            "line_index": {
+              "type": "number"
+            }
+          }
+        },
+        "url": "https://owneraitools.com/api/field-tools"
+      },
+      {
+        "method": "POST",
+        "timeout_ms": 30000,
+        "speak_after_execution": true,
+        "name": "field_confirm_save",
+        "description": "Save the confirmed revision after the engineer says yes or texts SAVE. Pass confirmation and the exact revision_id from the latest readback. Never invent Zoho ids or billable flags.",
+        "type": "custom",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "session_id",
+            "revision_id",
+            "confirmation"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string"
+            },
+            "revision_id": {
+              "type": "string"
+            },
+            "confirmation": {
+              "type": "string",
+              "description": "yes or SAVE"
+            },
+            "duplicate_decision": {
+              "type": "string",
+              "description": "same | correction | additional when the tool asked about a duplicate"
+            }
+          }
+        },
+        "url": "https://owneraitools.com/api/field-tools"
+      },
+      {
+        "method": "POST",
+        "timeout_ms": 15000,
+        "speak_after_execution": true,
+        "name": "field_lookup_receipt",
+        "description": "Look up a time-entry receipt for the verified engineer only. Foreign receipts return the own-only denial.",
+        "type": "custom",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "session_id",
+            "receipt_id"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string"
+            },
+            "receipt_id": {
+              "type": "string"
+            }
+          }
+        },
+        "url": "https://owneraitools.com/api/field-tools"
       }
     ]
   },
@@ -245,7 +441,12 @@
       {
         "type": "boolean",
         "name": "agent_stated_unlisted_fact",
-        "description": "True if the AGENT (not the user) stated a specific factual claim that is not part of its standard script — for example a person's name (owner, staff), a price or discount not in its pricing list, a company policy, or a source like 'company records'. This flags potential agent errors for review. False for facts the agent is clearly scripted to know (pricing tiers, features, CSM Integrated Solutions as parent company)."
+        "description": "True if the AGENT (not the user) stated a specific factual claim that is not part of its standard script \u2014 for example a person's name (owner, staff), a price or discount not in its pricing list, a company policy, or a source like 'company records'. This flags potential agent errors for review. False for facts the agent is clearly scripted to know (pricing tiers, features, CSM Integrated Solutions as parent company). Also false when the only personal name used was the scripted inbound opening that greets the caller by first name from caller_first_name (e.g. 'Hi Geoff, thanks for calling OwnerAI\u2026')."
+      },
+      {
+        "type": "boolean",
+        "name": "entered_time_entry",
+        "description": "True if this interaction entered field engineer / time-entry mode (engineer time, TIME ENTRY, assignments, or work reporting) after verification was attempted or completed. False for ordinary public demo traffic."
       }
     ],
     "webhook_url": "https://owneraitools.com/api/retell-webhook",

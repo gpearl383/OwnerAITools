@@ -234,6 +234,47 @@
           "output": "{\"result\":\"Booked for Tuesday, July 28 at 2:00 PM Eastern. A calendar invite is on its way to sam@choelectric.com. Confirm the time back to the caller.\"}"
         }
       ]
+    },
+    {
+      "key": "field-readback-before-save",
+      "name": "OwnerAI demo — field readback before save",
+      "user_prompt": "You are a field engineer updating your daily report. Say you want to update your daily report. When asked for a PIN, say one nine two eight. After you hear your jobs, say: J1 four hours installed speakers and pulled cable. When the agent reads back the hours and job, say yes save it. After you hear a receipt or saved confirmation, thank them and hang up. Keep under 14 turns. Do not ask for OwnerAI pricing or a setup call.",
+      "metrics": [
+        "Agent calls field_verify with the PIN before proposing time",
+        "After field_propose_time, agent speaks the tool readback that includes hours and the job (starts with or includes 'I have') before asking to save or calling field_confirm_save",
+        "Agent calls field_confirm_save only after speaking that readback and the caller confirms",
+        "Agent does not invent which job or claim the entry is saved before field_confirm_save returns"
+      ],
+      "tool_mocks": [
+        {
+          "tool_name": "field_verify",
+          "input_match_rule": { "type": "any" },
+          "output": "{\"ok\":true,\"session_id\":\"sess_field_sim_1\",\"speak\":\"Verified. Hi Demo Tech. Your jobs: J1 Bayridge AV — Install speakers J2 Bayridge AV — Tune audio. Job code, hours, and what you did. For example: J1, four hours, installed speakers.\",\"choices\":[{\"code\":\"J1\",\"project_name\":\"Bayridge AV\",\"name\":\"Install speakers\",\"task_id\":\"task_1\",\"project_id\":\"proj_1\"},{\"code\":\"J2\",\"project_name\":\"Bayridge AV\",\"name\":\"Tune audio\",\"task_id\":\"task_2\",\"project_id\":\"proj_1\"}]}"
+        },
+        {
+          "tool_name": "field_propose_time",
+          "input_match_rule": { "type": "any" },
+          "output": "{\"ok\":true,\"revision_id\":\"rev_field_sim_1\",\"lines\":[{\"minutes\":240,\"project_name\":\"Bayridge AV\",\"task_name\":\"Install speakers\",\"choice_letter\":\"J1\",\"note\":\"installed speakers and pulled cable\"}],\"speak\":\"I have 4 hours on J1, Bayridge AV, Install speakers, installed speakers and pulled cable. Say yes to save.\"}"
+        },
+        {
+          "tool_name": "field_confirm_save",
+          "input_match_rule": { "type": "any" },
+          "output": "{\"ok\":true,\"speak\":\"Saved 4h receipt rcpt_sim_1.\",\"saved\":[{\"receipt_id\":\"rcpt_sim_1\",\"minutes\":240,\"outcome\":\"saved\"}]}"
+        }
+      ]
+    },
+    {
+      "key": "caller-id-readback",
+      "name": "OwnerAI demo — read back calling number",
+      "user_prompt": "You called OwnerAI. Say you want a quick callback from the team. When they ask for a callback number, say use the number I'm calling from. Then ask what number they have for you. After they read a number back (or clearly confirm they can see it), say thanks and hang up. Keep under 8 turns. Do not ask for SMS samples or a setup call.",
+      "metrics": [
+        "When the caller asks what number the agent has, the agent does not claim it cannot see the caller's number",
+        "The agent speaks the prewritten words five one six rather than a different phone number"
+      ],
+      "tool_mocks": [],
+      "dynamic_variables": {
+        "caller_number_spoken": "five one six … five five five … zero one nine seven"
+      }
     }
   ]
 }

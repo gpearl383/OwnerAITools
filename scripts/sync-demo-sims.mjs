@@ -84,6 +84,9 @@ async function main() {
       metrics: c.metrics,
       tool_mocks: c.tool_mocks || [],
     };
+    if (c.dynamic_variables && typeof c.dynamic_variables === 'object') {
+      body.dynamic_variables = c.dynamic_variables;
+    }
 
     const existingId = ids[c.key];
     let def;

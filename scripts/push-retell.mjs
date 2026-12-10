@@ -67,9 +67,10 @@ const KEY = process.env.RETELL_API_KEY;
 const ALLOW_NONPROD_BASE = process.argv.includes('--allow-nonprod-base');
 
 // LLM fields we manage (general_prompt lives in the .prompt.md file instead).
+// Prefer model_config (primary/backup/temperature). Legacy top-level model /
+// model_temperature are deprecated by Retell as of 2027-01-31.
 const LLM_KEYS = [
-  'model',
-  'model_temperature',
+  'model_config',
   'begin_message',
   'start_speaker',
   'general_tools',
@@ -85,6 +86,25 @@ const AGENT_KEYS = [
   'voice_model',
   'handbook_config',
 ];
+
+/** Build the Retell LLM PATCH body from repo llm config (no legacy model fields). */
+function llmPatchBody(prompt, llm) {
+  const body = { general_prompt: prompt };
+  for (const k of LLM_KEYS) {
+    if (llm[k] !== undefined) body[k] = llm[k];
+  }
+  // Tolerate older repo files during migration: fold model → model_config.primary.
+  if (!body.model_config && (llm.model || llm.model_temperature !== undefined)) {
+    body.model_config = {
+      type: 'cascading',
+      primary: { model: llm.model || 'gpt-4.1', tier: 'standard' },
+    };
+    if (typeof llm.model_temperature === 'number') {
+      body.model_config.temperature = llm.model_temperature;
+    }
+  }
+  return body;
+}
 
 function fail(msg) {
   console.error(`error: ${msg}`);
@@ -122,9 +142,29 @@ function files(a) {
 async function fetchLive(a) {
   const llm = await api('GET', `/get-retell-llm/${a.llm_id}`);
   const agent = await api('GET', agentEndpoints(a).get);
+  const managedLlm = pick(llm, LLM_KEYS);
+  // If Retell still echoes deprecated fields but model_config is missing, synthesize it.
+  if (!managedLlm.model_config && llm.model) {
+    managedLlm.model_config = {
+      type: 'cascading',
+      primary: {
+        model: llm.model,
+        tier: llm.model_ultrafast
+          ? 'ultrafast'
+          : llm.model_high_priority
+            ? 'fast'
+            : 'standard',
+      },
+    };
+    if (typeof llm.model_temperature === 'number') {
+      managedLlm.model_config.temperature = llm.model_temperature;
+    } else if (llm.model_config?.temperature !== undefined) {
+      managedLlm.model_config.temperature = llm.model_config.temperature;
+    }
+  }
   return {
     prompt: llm.general_prompt || '',
-    config: { llm: pick(llm, LLM_KEYS), agent: pick(agent, AGENT_KEYS) },
+    config: { llm: managedLlm, agent: pick(agent, AGENT_KEYS) },
   };
 }
 
@@ -231,10 +271,7 @@ async function main() {
     const changes = summarizeDiff(a.name, live, effective);
     if (cmd === 'push' && changes.length) {
       if (changes.some((c) => c.startsWith('prompt') || c.startsWith('llm.'))) {
-        await api('PATCH', `/update-retell-llm/${a.llm_id}`, {
-          general_prompt: effective.prompt,
-          ...effective.config.llm,
-        });
+        await api('PATCH', `/update-retell-llm/${a.llm_id}`, llmPatchBody(effective.prompt, effective.config.llm || {}));
       }
       if (
         changes.some((c) => c.startsWith('agent.')) &&

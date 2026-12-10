@@ -20,3 +20,7 @@ jobs:
         run: node scripts/assert-demo-sim-cases.mjs
       - name: Retell tool-base rewrite unit tests
         run: node scripts/test-retell-tool-base.mjs
+      - name: Retell model_config shape
+        run: node scripts/test-push-retell-model-config.mjs
+      - name: Spoken caller ID inbound webhook
+        run: node scripts/test-hubspot-caller.mjs

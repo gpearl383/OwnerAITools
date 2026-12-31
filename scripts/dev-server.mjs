@@ -69,6 +69,18 @@ createServer(async (req, res) => {
     return;
   }
 
+  if (
+    url.pathname === '/googlea8434566ec92998f' ||
+    url.pathname === '/googlea8434566ec92998f.html'
+  ) {
+    res.writeHead(200, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+    });
+    res.end('google-site-verification: googlea8434566ec92998f.html');
+    return;
+  }
+
   if (url.pathname === '/api/chat' && req.method === 'POST') {
     try {
       const { POST } = await import('../api/chat.mjs');
@@ -92,8 +104,17 @@ createServer(async (req, res) => {
 
   if (await serveStatic(url.pathname, res)) return;
 
-  res.writeHead(404, { 'Content-Type': 'text/plain' });
-  res.end('Not found');
+  try {
+    const notFound = await readFile(join(ROOT, '404.html'));
+    res.writeHead(404, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+    });
+    res.end(notFound);
+  } catch {
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.end('Not found');
+  }
 }).listen(PORT, () => {
   console.log(`OwnerAI dev server → http://localhost:${PORT}`);
   console.log(

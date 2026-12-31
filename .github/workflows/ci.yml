@@ -24,3 +24,5 @@ jobs:
         run: node scripts/test-push-retell-model-config.mjs
       - name: Spoken caller ID inbound webhook
         run: node scripts/test-hubspot-caller.mjs
+      - name: Technical SEO checks
+        run: node scripts/test-seo.mjs

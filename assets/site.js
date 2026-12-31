@@ -145,6 +145,13 @@
           }),
         });
         if (!res.ok) throw new Error('bad status');
+        if (typeof window.oatTrack === 'function') {
+          window.oatTrack(
+            'generate_lead',
+            { form_id: 'fallbackForm', lead_source: 'home_fallback' },
+            'Lead'
+          );
+        }
         form.innerHTML =
           '<h3>Got it — we\'ll call you.</h3>' +
           '<p class="form-sub">Thanks' + (name ? ', ' + name.replace(/[<>&]/g, '') : '') +

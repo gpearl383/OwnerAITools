@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /dashboard
 Disallow: /billing
+Disallow: /api/
 
 Sitemap: https://owneraitools.com/sitemap.xml

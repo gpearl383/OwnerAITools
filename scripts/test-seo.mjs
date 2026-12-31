@@ -96,6 +96,14 @@ assert(
   vercel.redirects.some((r) => r.source === '/pricing' && r.destination === '/offering'),
   'pricing redirect'
 );
+assert(
+  vercel.redirects.some((r) => r.source === '/' && r.destination === 'https://owneraitools.com/' && (r.has || []).some((h) => h.value === 'owneraitools.vercel.app')),
+  'vercel.app homepage redirect'
+);
+assert(
+  vercel.redirects.some((r) => r.source === '/:path*' && r.destination === 'https://owneraitools.com/:path*' && (r.has || []).some((h) => h.value === 'owneraitools.vercel.app')),
+  'vercel.app path redirect'
+);
 
 const llms = await read('llms.txt');
 assert(llms.includes('https://owneraitools.com/features'), 'llms.txt features');

@@ -117,6 +117,20 @@
   function wireEvents() {
     var chatOpened = false;
     var calculatorEngaged = false;
+    var formStarted = {};
+
+    function markFormStart(formId, leadSource) {
+      if (formStarted[formId]) return;
+      formStarted[formId] = true;
+      track('form_start', { form_id: formId, lead_source: leadSource });
+    }
+
+    document.addEventListener('focusin', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#fallbackForm')) markFormStart('fallbackForm', 'home_fallback');
+      if (t.closest('.cw-lead')) markFormStart('chat_lead', 'chat');
+    });
 
     document.addEventListener('click', function (e) {
       var t = e.target;
@@ -126,22 +140,6 @@
       if (!chatOpened && (t.closest('.cw-launch') || t.closest('#oat-chat .cw-teaser'))) {
         chatOpened = true;
         track('chat_open', { engagement_source: 'widget' });
-      }
-
-      // Chat lead form ("Request a callback")
-      var leadBtn = t.closest('.cw-lead button');
-      if (leadBtn) {
-        var box = leadBtn.closest('.cw-lead');
-        var inputs = box ? box.querySelectorAll('input') : [];
-        var name = inputs[0] && inputs[0].value.trim();
-        var phone = inputs[1] && inputs[1].value.trim();
-        if (name && phone) {
-          track(
-            'generate_lead',
-            { form_id: 'chat_lead', lead_source: 'chat' },
-            'Lead'
-          );
-        }
       }
 
       var a = t.closest('a[href]');
@@ -156,29 +154,18 @@
       }
     });
 
-    // Missed-call calculator: first real interaction
-    var mcc = document.getElementById('mcc');
-    if (mcc) {
+    // Missed-call calculator: first real interaction on the live ROI sliders.
+    var calcRoot = document.getElementById('roi') || document.getElementById('mcc');
+    if (calcRoot) {
       function onCalcEngage() {
         if (calculatorEngaged) return;
         calculatorEngaged = true;
         track('calculator_engage', { form_id: 'missed_call_calculator' });
-        mcc.removeEventListener('input', onCalcEngage, true);
-        mcc.removeEventListener('click', onCalcEngage, true);
+        calcRoot.removeEventListener('input', onCalcEngage, true);
+        calcRoot.removeEventListener('change', onCalcEngage, true);
       }
-      mcc.addEventListener('input', onCalcEngage, true);
-      mcc.addEventListener('click', onCalcEngage, true);
-    }
-
-    var form = document.getElementById('fallbackForm');
-    if (form) {
-      form.addEventListener('submit', function () {
-        track(
-          'generate_lead',
-          { form_id: 'fallbackForm', lead_source: 'home_fallback' },
-          'Lead'
-        );
-      });
+      calcRoot.addEventListener('input', onCalcEngage, true);
+      calcRoot.addEventListener('change', onCalcEngage, true);
     }
   }
 

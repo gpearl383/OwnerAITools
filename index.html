@@ -6,6 +6,7 @@
 <title>OwnerAI — AI Receptionist for Home Service Businesses</title>
 <meta name="description" content="Done-for-you AI receptionist for plumbers, HVAC, and electrical. Answers, qualifies, and books jobs 24/7 — under 2 seconds. Call the live demo: (516) 973-1973.">
 <link rel="canonical" href="https://owneraitools.com/">
+<meta name="robots" content="index, follow">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://owneraitools.com/">
@@ -39,27 +40,59 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "OwnerAI",
-  "url": "https://owneraitools.com/",
-  "image": "https://owneraitools.com/og-image.png",
-  "description": "A done-for-you AI receptionist for home service businesses. Answers, qualifies, and books jobs 24/7/365 — every lead captured and summarized to the owner.",
-  "telephone": "+15169731973",
-  "email": "info@owneraitools.com",
-  "parentOrganization": {
-    "@type": "Organization",
-    "name": "CSM Integrated Solutions LLC"
-  },
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "54 State Street, Ste 804",
-    "addressLocality": "Albany",
-    "addressRegion": "NY",
-    "postalCode": "12207",
-    "addressCountry": "US"
-  },
-  "areaServed": "US",
-  "openingHours": "Mo-Su 00:00-24:00"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://owneraitools.com/#organization",
+      "name": "OwnerAI",
+      "legalName": "CSM Integrated Solutions LLC",
+      "url": "https://owneraitools.com/",
+      "logo": "https://owneraitools.com/assets/img/ownerai-logo.png",
+      "image": "https://owneraitools.com/og-image.png",
+      "email": "info@owneraitools.com",
+      "telephone": "+15169731973",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "54 State Street, Ste 804",
+        "addressLocality": "Albany",
+        "addressRegion": "NY",
+        "postalCode": "12207",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.instagram.com/owneraitools/",
+        "https://www.facebook.com/profile.php?id=61588780027724"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://owneraitools.com/#website",
+      "name": "OwnerAI",
+      "url": "https://owneraitools.com/",
+      "publisher": { "@id": "https://owneraitools.com/#organization" }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://owneraitools.com/#service",
+      "name": "OwnerAI",
+      "url": "https://owneraitools.com/",
+      "image": "https://owneraitools.com/og-image.png",
+      "description": "A done-for-you AI receptionist for home service businesses. Answers, qualifies, and books jobs 24/7/365 — every lead captured and summarized to the owner.",
+      "telephone": "+15169731973",
+      "email": "info@owneraitools.com",
+      "parentOrganization": { "@id": "https://owneraitools.com/#organization" },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "54 State Street, Ste 804",
+        "addressLocality": "Albany",
+        "addressRegion": "NY",
+        "postalCode": "12207",
+        "addressCountry": "US"
+      },
+      "areaServed": "US",
+      "openingHours": "Mo-Su 00:00-24:00"
+    }
+  ]
 }
 </script>
 
@@ -528,6 +561,7 @@
           <li><a href="/industries">Industries</a></li>
           <li><a href="/offering">Offering</a></li>
           <li><a href="/faq">FAQ</a></li>
+          <li><a href="/blog">Insights</a></li>
         </ul>
       </div>
       <div class="footer-col">

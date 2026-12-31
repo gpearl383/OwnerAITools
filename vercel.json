@@ -8,6 +8,17 @@
       "permanent": true
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "owneraitools.vercel.app"
+        }
+      ],
+      "destination": "https://owneraitools.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {

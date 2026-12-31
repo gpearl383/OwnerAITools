@@ -1,0 +1,27 @@
+# OwnerAI
+
+> Done-for-you AI receptionist for home service businesses. OwnerAI answers, qualifies, and books jobs 24/7. It is a service of CSM Integrated Solutions LLC.
+
+OwnerAI is a managed phone receptionist, not a self-serve app. The public demo line is (516) 973-1973. Setup is quote-led; this file does not publish prices.
+
+## Primary pages
+
+- [Home](https://owneraitools.com/): Product overview, live demo, and callback form
+- [Features](https://owneraitools.com/features): Answering, lead capture, booking, and follow-up
+- [Industries](https://owneraitools.com/industries): Home service trades the receptionist is built for
+- [Offering](https://owneraitools.com/offering): Packages, comparisons, and ROI calculator
+- [FAQ](https://owneraitools.com/faq): Number portability, Spanish, emergencies, minutes, canceling, HIPAA
+
+## Articles
+
+- [Insights](https://owneraitools.com/blog): Index of published OwnerAI articles
+- [What a missed 9 PM call actually costs a plumbing company](https://owneraitools.com/blog/what-a-missed-call-costs)
+- [Answering service vs. AI receptionist](https://owneraitools.com/blog/answering-service-vs-ai-receptionist)
+- [How to stop losing patients to voicemail](https://owneraitools.com/blog/stop-losing-patients-to-voicemail)
+
+## Contact
+
+- Email: info@owneraitools.com
+- Demo: +1 516 973 1973
+- Setup call: https://cal.com/owneraitools/30min
+- Privacy: https://owneraitools.com/privacy

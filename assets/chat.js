@@ -191,6 +191,14 @@
               lead: { name: name, phone: phone, business: business, page: location.href },
               transcript: messages,
             }),
+          }).then(function (res) {
+            if (res && res.ok && typeof window.oatTrack === 'function') {
+              window.oatTrack(
+                'generate_lead',
+                { form_id: 'chat_lead', lead_source: 'chat' },
+                'Lead'
+              );
+            }
           }).catch(function () {});
         }
         f.remove();

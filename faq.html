@@ -6,6 +6,7 @@
 <title>FAQ — OwnerAI | AI Receptionist Questions</title>
 <meta name="description" content="FAQ for OwnerAI: AI receptionist for home services — numbers, Spanish, emergencies, billing minutes, canceling, and HIPAA. Demo: (516) 973-1973.">
 <link rel="canonical" href="https://owneraitools.com/faq">
+<meta name="robots" content="index, follow">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://owneraitools.com/faq">
@@ -28,8 +29,12 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "url": "https://owneraitools.com/faq",
+      "isPartOf": { "@id": "https://owneraitools.com/#website" },
+      "mainEntity": [
     {
       "@type": "Question",
       "name": "Will callers hate talking to an AI?",
@@ -110,7 +115,15 @@
         "text": "Yes. Call or text the live demo at (516) 973-1973 — that's the product. When you're ready, book a free setup call; you hear and approve your receptionist before any customer traffic touches it."
       }
     }
-
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://owneraitools.com/" },
+        { "@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://owneraitools.com/faq" }
+      ]
+    }
   ]
 }
 </script>
@@ -295,6 +308,7 @@
           <li><a href="/industries">Industries</a></li>
           <li><a href="/offering">Offering</a></li>
           <li><a href="/faq">FAQ</a></li>
+          <li><a href="/blog">Insights</a></li>
         </ul>
       </div>
       <div class="footer-col">
